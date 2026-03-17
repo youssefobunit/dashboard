@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ivory Ledger Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --panel: #ffffff;
+      --ink: #1c1c1c;
+      --muted: #5f6470;
+      --line: #e7ded1;
+      --accent: #c8705a;
+      --accent-2: #2f6f6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Public Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(0deg, rgba(0,0,0,0.02), rgba(0,0,0,0.02)),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      background-color: var(--bg);
+      min-height: 100vh;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+    .side {
+      border-right: 1px solid var(--line);
+      padding: 28px 20px;
+      background: #fffaf1;
+    }
+    .side-brand {
+      font-family: "Fraunces", serif;
+      font-size: 20px;
+      margin: 0 0 16px;
+    }
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .nav a.active {
+      color: var(--ink);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .side-section {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .side-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .side-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .side-card strong { color: var(--ink); }
+    .tag {
+      font-size: 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: #fff;
+      color: var(--muted);
+    }
+    .side-people {
+      display: grid;
+      gap: 8px;
+    }
+    .person {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .content {
+      display: block;
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 40px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.04);
+    }
+    .title {
+      font-family: "Fraunces", serif;
+      font-size: 30px;
+      margin: 0;
+    }
+    .subtitle { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+    .grid { display: grid; gap: 16px; }
+    .stats { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+    }
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .value { font-size: 22px; margin-top: 6px; }
+    .delta { margin-top: 8px; font-size: 12px; color: var(--accent-2); }
+
+    .main {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 16px;
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .panel-title h3 { margin: 0; font-size: 15px; }
+    .badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #f1e9dd;
+      color: var(--muted);
+    }
+
+    .chart {
+      height: 200px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff8ee, #ffffff);
+      display: grid;
+      place-items: center;
+    }
+    .chart svg { width: 92%; height: 150px; }
+
+    .table { display: grid; gap: 10px; margin-top: 12px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.6fr;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .row strong { color: var(--ink); }
+
+    .side-cards { display: grid; gap: 16px; }
+    .list { display: grid; gap: 10px; }
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      background: var(--accent);
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .side {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .main { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .card { animation: fade 650ms ease both; }
+      @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="side-brand">Ivory Ledger</div>
+      <nav class="nav">
+        <a class="active" href="#">Overview</a>
+        <a href="#">Operations</a>
+        <a href="#">Teams</a>
+        <a href="#">Reports</a>
+      </nav>
+      <div class="side-section">
+        <div class="side-title">Pinned</div>
+        <div class="side-card"><span>Q1 Forecast</span><span class="tag">Ready</span></div>
+        <div class="side-card"><span>Vendor Audit</span><span class="tag">Due Fri</span></div>
+      </div>
+      <div class="side-section">
+        <div class="side-title">Quick Stats</div>
+        <div class="side-card"><span>Budget Used</span><strong>68%</strong></div>
+        <div class="side-card"><span>Open Risks</span><strong>4</strong></div>
+        <div class="side-card"><span>Next Review</span><strong>Wed</strong></div>
+      </div>
+      <div class="side-section">
+        <div class="side-title">Team Leads</div>
+        <div class="side-people">
+          <div class="person"><span><span class="dot"></span>Amina</span><strong>Design</strong></div>
+          <div class="person"><span><span class="dot" style="background:#2f6f6b;"></span>Rory</span><strong>Ops</strong></div>
+          <div class="person"><span><span class="dot" style="background:#f2b66d;"></span>Inez</span><strong>Research</strong></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="wrap">
+        <header class="topbar">
+          <div>
+            <h1 class="title">Ivory Ledger</h1>
+            <div class="subtitle">Calm, editorial overview for quarterly planning</div>
+          </div>
+        </header>
+
+        <section class="grid stats">
+          <div class="card">
+            <div class="label">Total Budget</div>
+            <div class="value">$1.52M</div>
+            <div class="delta">+9.9% allocated</div>
+          </div>
+          <div class="card">
+            <div class="label">Active Initiatives</div>
+            <div class="value">75</div>
+            <div class="delta">+16 launched</div>
+          </div>
+          <div class="card">
+            <div class="label">Utilization</div>
+            <div class="value">77%</div>
+            <div class="delta">Target 78%</div>
+          </div>
+          <div class="card">
+            <div class="label">Satisfaction</div>
+            <div class="value">4.7 / 5</div>
+            <div class="delta">Client pulse</div>
+          </div>
+        </section>
+
+        <section class="main">
+          <div class="card">
+            <div class="panel-title">
+              <h3>Portfolio Momentum</h3>
+              <div class="badge">Last 12 weeks</div>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 400 150" preserveAspectRatio="none">
+                <polyline
+                  fill="none"
+                  stroke="#c8705a"
+                  stroke-width="3"
+                  points="0,112 40,102 80,94 120,82 160,90 200,72 240,74 280,58 320,64 360,40 400,46"
+                />
+                <polyline
+                  fill="rgba(200,112,90,0.15)"
+                  stroke="none"
+                  points="0,150 0,112 40,102 80,94 120,82 160,90 200,72 240,74 280,58 320,64 360,40 400,46 400,150"
+                />
+              </svg>
+            </div>
+            <div class="table">
+              <div class="row"><strong>Research</strong><span>31 projects</span><span>On track</span></div>
+              <div class="row"><strong>Design</strong><span>18 projects</span><span>At risk</span></div>
+              <div class="row"><strong>Launch</strong><span>26 projects</span><span>On track</span></div>
+            </div>
+          </div>
+
+          <div class="side-cards">
+            <div class="card">
+              <div class="panel-title">
+                <h3>Top Regions</h3>
+                <div class="badge">Focus</div>
+              </div>
+              <div class="list">
+                <div class="list-item"><span><span class="dot"></span>North America</span><strong>42%</strong></div>
+                <div class="list-item"><span><span class="dot" style="background:#2f6f6b;"></span>Europe</span><strong>32%</strong></div>
+                <div class="list-item"><span><span class="dot" style="background:#f2b66d;"></span>Asia</span><strong>20%</strong></div>
+                <div class="list-item"><span><span class="dot" style="background:#1f2933;"></span>Other</span><strong>6%</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="panel-title">
+                <h3>Upcoming Reviews</h3>
+                <div class="badge">Week 14</div>
+              </div>
+              <div class="list">
+                <div class="list-item"><span>Ops Steering</span><strong>Mon</strong></div>
+                <div class="list-item"><span>Design Sync</span><strong>Wed</strong></div>
+                <div class="list-item"><span>Launch Audit</span><strong>Thu</strong></div>
+                <div class="list-item"><span>Board Update</span><strong>Fri</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
